@@ -1,0 +1,37 @@
+[
+  {
+    "url": "http://localhost/api/auth/login",
+    "status": 200,
+    "type": "fetch"
+  },
+  {
+    "url": "http://localhost/api/courses/mine",
+    "status": 200,
+    "type": "xhr"
+  },
+  {
+    "url": "http://localhost/api/activities",
+    "status": 200,
+    "type": "xhr"
+  },
+  {
+    "url": "http://localhost/api/notices",
+    "status": 200,
+    "type": "xhr"
+  },
+  {
+    "url": "http://localhost/api/activities/mine",
+    "status": 200,
+    "type": "xhr"
+  },
+  {
+    "url": "http://localhost/api/canteens",
+    "status": 200,
+    "type": "xhr"
+  },
+  {
+    "url": "http://localhost/api/study/bookings/mine",
+    "status": 200,
+    "type": "xhr"
+  }
+]

@@ -1,0 +1,31 @@
+# 忽略依赖与构建产物
+node_modules/
+frontend/dist/
+backend/target/
+backend/.m2repo/
+*.jar
+*.war
+
+# 工具链（Maven 发行包等，不纳入版本库）
+tools/apache-maven-*/
+tools/*.zip
+mvn.zip
+apache-maven-*.zip
+
+# IDE 与系统文件
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+
+# 本地临时与截图缓存
+tmp/
+*.tmp
+__pycache__/
+*.pyc
+
+# 报告中间文件（不纳入源码仓库）
+docs/*.docx
+docs/report_content*.py

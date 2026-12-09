@@ -1,0 +1,67 @@
+services:
+  # ============ 数据层：国产数据库 openGauss 5.0 ============
+  db:
+    image: opengauss/opengauss:5.0.0
+    container_name: campusmind-db
+    restart: unless-stopped
+    environment:
+      GS_PASSWORD: OpenGauss@123        # 数据库超级用户 opengauss 的密码
+      GS_PORT: 5432
+      GS_USERNAME: omm                  # 业务用户
+      GS_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/opengauss/data          # 数据持久化
+      - ./db/init:/docker-entrypoint-initdb.d:ro # 首次启动自动执行初始化脚本
+    networks:
+      - campusnet
+    healthcheck:
+      test: ["CMD-SHELL", "export LD_LIBRARY_PATH=/usr/local/opengauss/lib; /usr/local/opengauss/bin/gsql -d postgres -U opengauss -W OpenGauss@123 -c 'select 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  # ============ 业务逻辑层：Spring Boot 后端 ============
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.backend
+    container_name: campusmind-backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: campusmind
+      DB_USER: omm
+      DB_PASSWORD: OpenGauss@123
+      TZ: Asia/Shanghai
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - campusnet
+
+  # ============ 表现层：Nginx + Vue3 静态资源 ============
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.frontend
+    container_name: campusmind-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - campusnet
+
+volumes:
+  pgdata:
+
+networks:
+  campusnet:
+    driver: bridge

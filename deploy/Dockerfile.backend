@@ -1,0 +1,22 @@
+# ============ 阶段一：编译后端（容器内 Maven 构建）============
+FROM eclipse-temurin:17-jdk-alpine AS build
+WORKDIR /build
+# Maven 发行包（国内镜像，避免容器内下载过慢）
+ARG MAVEN_URL=https://repo.huaweicloud.com/apache/maven/maven-3/3.9.11/binaries/apache-maven-3.9.11-bin.tar.gz
+RUN wget -q -O /tmp/maven.tar.gz "$MAVEN_URL" && mkdir -p /opt && tar -xzf /tmp/maven.tar.gz -C /opt && rm /tmp/maven.tar.gz
+ENV PATH=/opt/apache-maven-3.9.11/bin:$PATH
+WORKDIR /build/app
+# 先只拷 pom，充分利用依赖层缓存
+COPY backend/pom.xml .
+RUN mvn -B -q dependency:go-offline -DskipTests || true
+COPY backend/src ./src
+RUN mvn -B -q -DskipTests package
+
+# ============ 阶段二：运行后端 ============
+FROM eclipse-temurin:17-jre
+LABEL maintainer="CampusMind Team"
+WORKDIR /app
+ENV TZ=Asia/Shanghai
+COPY --from=build /build/app/target/campusmind-backend.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-Duser.timezone=Asia/Shanghai", "-Dfile.encoding=UTF-8", "-Xmx512m", "-jar", "app.jar"]

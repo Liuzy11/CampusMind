@@ -1,0 +1,204 @@
+/* ===== CampusMind 全局样式 ===== */
+:root {
+  --cm-bg: #f5f7fb;
+  --cm-primary: #3b82f6;
+  --cm-primary-2: #6366f1;
+  --cm-success: #10b981;
+  --cm-warning: #f59e0b;
+  --cm-danger: #ef4444;
+  --cm-text: #1e293b;
+  --cm-text-2: #64748b;
+  --cm-radius: 14px;
+  --cm-shadow: 0 2px 12px rgba(30, 41, 59, 0.06);
+  --cm-shadow-hover: 0 10px 28px rgba(59, 130, 246, 0.16);
+  --cm-gradient: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  --cm-sidebar: linear-gradient(180deg, #1e293b 0%, #312e81 100%);
+
+  --el-color-primary: #3b82f6;
+  --el-border-radius-base: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--cm-bg);
+  color: var(--cm-text);
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Helvetica,
+    Arial, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== 通用页面容器 ===== */
+.page-wrap {
+  padding: 18px 20px 40px;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== 卡片 ===== */
+.cm-card {
+  background: #fff;
+  border-radius: var(--cm-radius);
+  box-shadow: var(--cm-shadow);
+  padding: 18px 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cm-card.hoverable:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--cm-shadow-hover);
+}
+
+.cm-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cm-card-title::before {
+  content: '';
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--cm-gradient);
+  flex-shrink: 0;
+}
+
+/* ===== 渐变 ===== */
+.gradient-bg {
+  background: var(--cm-gradient);
+  color: #fff;
+}
+
+.text-gradient {
+  background: var(--cm-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ===== Element Plus 微调 ===== */
+.el-card {
+  border-radius: var(--cm-radius);
+  border: none;
+  box-shadow: var(--cm-shadow);
+}
+
+.el-button {
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.el-button--primary {
+  background: var(--cm-gradient);
+  border: none;
+}
+
+.el-button--primary:hover {
+  opacity: 0.9;
+  background: var(--cm-gradient);
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  border-radius: 10px;
+}
+
+.el-dialog {
+  border-radius: 16px;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid #eef1f6;
+  margin-right: 0;
+}
+
+.el-dialog__footer {
+  border-top: 1px solid #eef1f6;
+}
+
+.el-tag {
+  border-radius: 8px;
+}
+
+.el-table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.el-table th.el-table__cell {
+  background: #f8fafc !important;
+  color: #475569;
+  font-weight: 600;
+}
+
+.el-menu {
+  border-right: none;
+}
+
+.el-progress-bar__outer {
+  border-radius: 99px;
+}
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===== 状态颜色工具类 ===== */
+.c-text-1 {
+  color: var(--cm-text);
+}
+.c-text-2 {
+  color: var(--cm-text-2);
+}
+
+/* ===== 页面过渡 ===== */
+.page-enter-active {
+  transition: all 0.25s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
